@@ -6,6 +6,7 @@ downloader:
   url: https://www.b3.com.br/pesquisapregao/download?filelist=IR%y%m%d.zip
   # url: http://www.bmf.com.br/Ftp/IPN/GPS/BVBG.087.01/IR%y%m%d.zip
   format: zip
+  retry_validator: brasa.downloaders.validate_zip_members
   retry_attempts: 3
   retry_delay: 2.0
   retry_backoff: 2.0

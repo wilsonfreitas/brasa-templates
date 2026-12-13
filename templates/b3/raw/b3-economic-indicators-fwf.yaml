@@ -6,6 +6,7 @@ downloader:
   function: brasa.downloaders.b3_pregao_download
   url: https://www.b3.com.br/pesquisapregao/download?filelist=ID%y%m%d.ex_
   format: zip
+  retry_validator: brasa.downloaders.validate_zip_members
   retry_attempts: 3
   retry_delay: 2.0
   retry_backoff: 2.0

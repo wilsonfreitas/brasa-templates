@@ -10,6 +10,7 @@ description: Boletim Diario BOVESPA (BDIN) - Cotacoes do Pregao de Acoes
 importer:
   path: tmp/%Y/bdi%m%d.zip
   format: zip
+  retry_validator: brasa.downloaders.validate_zip_members
   args:
     refdate: ~
 

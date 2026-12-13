@@ -6,6 +6,7 @@ downloader:
   function: brasa.downloaders.datetime_download
   url: https://drp.b3.com.br/rapinegocios/tickercsv/%Y-%m-%d?type=1
   format: zip
+  retry_validator: brasa.downloaders.validate_zip_members
   args:
     refdate: ~
 
