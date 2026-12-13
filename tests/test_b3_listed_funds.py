@@ -1,8 +1,10 @@
 from unittest.mock import MagicMock
 
 import pandas as pd
+import pytest
 
 from brasa.engine import MarketDataTemplate, retrieve_template
+from brasa.engine.exceptions import InvalidContentException
 from brasa.engine.pipeline.context import PipelineContext
 from brasa.engine.pipeline.steps.column_steps import AddColumnStep
 from brasa.fieldsets import Fieldset
@@ -75,3 +77,14 @@ def test_b3_listed_funds_consolidated_template():
         "trading_name",
     }
     assert {f.name for f in tpl.fields} == expected
+
+
+def test_b3_listed_funds_rejects_empty_answer(tmp_path):
+    tpl = MarketDataTemplate("templates/b3/equities/b3-listed-funds.yaml")
+    path = tmp_path / "downloaded.json"
+    path.write_text(
+        '{"page": {"pageNumber": 1, "pageSize": 999, "totalRecords": 0, '
+        '"totalPages": 0}, "results": []}'
+    )
+    with pytest.raises(InvalidContentException, match="JSON 'results' is empty"):
+        tpl.downloader.validate(str(path))

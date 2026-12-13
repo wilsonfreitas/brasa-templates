@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from brasa.downloaders import validate_json_empty_file
 from brasa.engine.download_plan import load_plan
 from brasa.engine.template import (
     get_template_folders,
@@ -55,3 +56,19 @@ def test_rule_keys_point_to_real_datasets():
 def test_plan_names_match_files():
     for entry in _ours(list_plan_sources()):
         assert load_plan(entry.name).name == entry.name
+
+
+def test_listados_templates_reject_empty_answers():
+    checked = 0
+    for entry in _ours(list_template_sources()):
+        tpl = retrieve_template(entry.name)
+        if not tpl.has_downloader:
+            continue
+        if "sistemaswebb3-listados" not in str(getattr(tpl.downloader, "url", "")):
+            continue
+        checked += 1
+        assert tpl.downloader.validate_function is validate_json_empty_file, (
+            f"{entry.name} calls sistemaswebb3-listados without "
+            "validator: brasa.downloaders.validate_json_empty_file"
+        )
+    assert checked >= 9
