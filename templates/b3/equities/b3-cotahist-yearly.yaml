@@ -5,6 +5,7 @@ downloader:
   function: brasa.downloaders.format_download
   url: https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A{year}.ZIP
   format: zip
+  retry_validator: brasa.downloaders.validate_zip_members
   args:
     year: ~
 

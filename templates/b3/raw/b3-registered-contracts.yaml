@@ -8,6 +8,7 @@ description: Mercado de Derivativos - Contratos Cadastrados
 importer:
   path: tmp/ContratosCadastrados/CC%y%m%d.ex_
   format: zip
+  retry_validator: brasa.downloaders.validate_zip_members
   args:
     refdate: ~
 
